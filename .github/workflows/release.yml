@@ -1,0 +1,60 @@
+name: Release
+
+# Triggered when a tag like v1.0.1 is pushed
+on:
+  push:
+    tags:
+      - 'v[0-9]*.[0-9]*.[0-9]*'
+
+permissions:
+  contents: write   # required to create GitHub Releases and upload assets
+
+jobs:
+  build:
+    name: Build & attach presellia-renewals.zip
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Check out the repository at the tagged commit
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # 2. Determine the version from the tag (strips leading "v")
+      - name: Set version
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+
+      # 3. Build the ZIP with the correct folder name "presellia-renewals/"
+      #    Excludes development-only files so the ZIP is production-ready.
+      - name: Build presellia-renewals.zip
+        run: |
+          mkdir -p /tmp/build/presellia-renewals
+          rsync -a \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='*.zip' \
+            --exclude='node_modules' \
+            --exclude='.DS_Store' \
+            --exclude='Thumbs.db' \
+            --exclude='*.log' \
+            . /tmp/build/presellia-renewals/
+          cd /tmp/build
+          zip -r presellia-renewals.zip presellia-renewals/
+          echo "ZIP created: $(du -sh presellia-renewals.zip | cut -f1)"
+
+      # 4. Create the GitHub Release (from the pushed tag) and upload the ZIP
+      - name: Create Release & upload asset
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "Presellia Renewals v${{ steps.version.outputs.version }}"
+          body: |
+            ## Presellia Renewals v${{ steps.version.outputs.version }}
+
+            **Installation / Mise à jour :**
+            - Depuis le tableau de bord WordPress : *Tableau de bord → Mises à jour*
+            - Ou téléchargez `presellia-renewals.zip` ci-dessous et installez-le manuellement via *Extensions → Ajouter → Téléverser*.
+          files: /tmp/build/presellia-renewals.zip
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

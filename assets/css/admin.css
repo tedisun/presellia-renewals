@@ -1,0 +1,83 @@
+/* Presellia Renewals — admin screen styles */
+
+.psr-wrap #psr-notice-area .notice { margin: 12px 0; }
+
+.psr-product-row {
+	padding: 10px 12px;
+	border-bottom: 1px solid #f0f0f1;
+	border-radius: 4px;
+}
+.psr-product-row:hover { background: #fafafa; }
+.psr-product-row:last-child { border-bottom: none; }
+
+.psr-product-header {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.psr-product-title { font-weight: 600; color: #1d2327; }
+
+.psr-product-id {
+	margin-left: auto;
+	font-size: 11px;
+	color: #8c8f94;
+	font-family: monospace;
+}
+
+.psr-variations-container {
+	padding-left: 26px;
+	margin-top: 8px;
+}
+
+.psr-variation-row {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 6px 0;
+	border-top: 1px dashed #eee;
+}
+.psr-variation-row:first-child { border-top: none; }
+
+.psr-variation-label {
+	font-size: 12.5px;
+	font-style: italic;
+	color: #2c3338;
+	min-width: 220px;
+}
+
+.psr-config-control {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.psr-config-details {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+	background: #f6f7f7;
+	border-radius: 4px;
+	padding: 6px 10px;
+}
+
+.psr-inline-label {
+	font-size: 12.5px;
+	white-space: nowrap;
+}
+
+.psr-famille {
+	width: 220px;
+	font-size: 12.5px;
+}
+
+#psr-groups-table input[type="text"],
+#psr-groups-table input[type="number"] {
+	border: 1px solid #dcdcde;
+	border-radius: 3px;
+	padding: 4px 6px;
+}
