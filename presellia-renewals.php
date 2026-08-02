@@ -3,7 +3,7 @@
  * Plugin Name: Presellia Renewals
  * Plugin URI:  https://presellia.com
  * Description: Configuration des produits WooCommerce renouvelables (durée, type d'ancre, famille de renouvellement) et API REST en lecture seule pour l'automatisation n8n de relance de renouvellement.
- * Version:     1.0.0
+ * Version:     1.0.1
  * Author:      Tedisun SARL
  * Author URI:  https://tedisun.com
  * Text Domain: presellia-renewals
@@ -16,7 +16,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PSR_VERSION', '1.0.0' );
+define( 'PSR_VERSION', '1.0.1' );
 define( 'PSR_PATH', plugin_dir_path( __FILE__ ) );
 define( 'PSR_URL', plugin_dir_url( __FILE__ ) );
 define( 'PSR_DB_VERSION', '1.0.0' );

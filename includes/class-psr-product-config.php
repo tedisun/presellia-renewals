@@ -55,6 +55,7 @@ class PSR_Product_Config {
 			// unset field renders blank instead of pre-filled with a generated ID.
 			$row['famille_renouvellement_effective'] = self::get_effective_famille( $row );
 			$row['url_renouvellement']               = self::get_permalink( $row['product_id'] );
+			$row['product_name']                     = self::get_display_name( $row['product_id'], $row['variation_id'] );
 		}
 		unset( $row );
 
@@ -100,6 +101,7 @@ class PSR_Product_Config {
 		$row['revocation_manuelle']  = (bool) $row['revocation_manuelle'];
 		$row['famille_renouvellement_effective'] = self::get_effective_famille( $row );
 		$row['url_renouvellement']               = self::get_permalink( $row['product_id'] );
+		$row['product_name']                     = self::get_display_name( $row['product_id'], $row['variation_id'] );
 
 		return $row;
 	}
@@ -141,6 +143,7 @@ class PSR_Product_Config {
 		$row['revocation_manuelle']  = (bool) $row['revocation_manuelle'];
 		$row['famille_renouvellement_effective'] = self::get_effective_famille( $row );
 		$row['url_renouvellement']               = self::get_permalink( $row['product_id'] );
+		$row['product_name']                     = self::get_display_name( $row['product_id'], $row['variation_id'] );
 
 		return $row;
 	}
@@ -167,6 +170,29 @@ class PSR_Product_Config {
 	public static function get_permalink( int $product_id ): string {
 		$product = wc_get_product( $product_id );
 		return $product ? (string) $product->get_permalink() : '';
+	}
+
+	/**
+	 * Human-readable name for a product/variation, for the renewal message
+	 * copy ("Votre abonnement {{product_name}} expire…"). Never stored —
+	 * computed live from WooCommerce so a product rename is reflected
+	 * immediately without touching this plugin's tables.
+	 */
+	public static function get_display_name( int $product_id, int $variation_id ): string {
+		if ( $variation_id > 0 ) {
+			$variation = wc_get_product( $variation_id );
+			if ( $variation ) {
+				// get_name() on a variation returns just the parent title unless
+				// explicitly overridden; get_formatted_name() includes the
+				// attribute values (e.g. "AutoCAD - Edu 1 an"), which is what the
+				// renewal message copy needs. Same tag-stripping caveat as
+				// get_variation_options() — some stores embed a SKU <span> in it.
+				return wp_strip_all_tags( $variation->get_formatted_name() );
+			}
+		}
+
+		$product = wc_get_product( $product_id );
+		return $product ? $product->get_name() : '';
 	}
 
 	// ── Write ─────────────────────────────────────────────────────────────
